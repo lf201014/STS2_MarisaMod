@@ -24,6 +24,8 @@ namespace marisamod.Scripts.Cards
             DynamicVars["Power"].UpgradeValueBy(1);
         }
 
+        public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+
         protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [
             HoverTipFactory.FromPower<VulnerablePower>()

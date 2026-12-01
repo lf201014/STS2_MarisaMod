@@ -42,7 +42,7 @@
   "MARISAMOD-CASKET_OF_STAR.description": "每当你获得[blue]3[/blue]点或以上[gold]格挡[/gold]时，将一张{IfUpgraded:show:升级过的|}[gold]火花[/gold]添加到你的[gold]手牌[/gold]。",
   "MARISAMOD-COLLECTING_QUIRK.title": "收集癖",
   "MARISAMOD-COLLECTING_QUIRK.description": "你每有{Div:diff()}个遗物，对随机敌人造成{Damage:diff()}伤害。{InCombat:\n(攻击{CalculatedHits:diff()}次)|}",
-  "MARISAMOD-CHARGE_UP_SPRAY.title": "蓄力喷射",
+  "MARISAMOD-CHARGE_UP_SPRAY.title": "蓄力火花",
   "MARISAMOD-CHARGE_UP_SPRAY.description": "造成{Damage:diff()}点伤害。\n若触发[gold]蓄力[/gold]，获得{Energy:energyIcons()}并抽2张牌。",
   "MARISAMOD-CHARGING_UP.title": "魔炮准备",
   "MARISAMOD-CHARGING_UP.description": "获得{Power:diff()}层[gold]蓄力[/gold]。",

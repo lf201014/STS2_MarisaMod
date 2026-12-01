@@ -1,3 +1,4 @@
+using marisamod.Scripts.PatchesNModels;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -15,9 +16,10 @@ namespace marisamod.Scripts.Cards
         }
 
         //public override string PortraitPath => $"res://img/cards/ChargeUpSpray_p.png";
+        protected override HashSet<CardTag> CanonicalTags => [MarisaCardTags.Spark];
 
         protected override IEnumerable<DynamicVar> CanonicalVars => [
-            new DamageVar(8m, ValueProp.Move),
+            new DamageVar(9m, ValueProp.Move),
             new EnergyVar(1)
             ];
         

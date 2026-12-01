@@ -15,7 +15,7 @@ namespace marisamod.Scripts.Cards;
 
 public class ShootTheMoon : AbstractAmplifiedCard
 {
-    public ShootTheMoon() : base(1, 1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+    public ShootTheMoon() : base(1, 2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
     }
 
@@ -23,8 +23,8 @@ public class ShootTheMoon : AbstractAmplifiedCard
         // new CalculationBaseVar(8m),
         // new ExtraDamageVar(5m),
         // new CalculatedDamageVar(ValueProp.Move).WithMultiplier((card, _) => card is AbstractAmplifiedCard { IsAmplified: true } ? 1 : 0)
-        new DamageVar(12, ValueProp.Move),
-        new DamageVar("DamageAmplified", 12, ValueProp.Move)
+        new DamageVar(11, ValueProp.Move),
+        new DamageVar("DamageAmplified", 11, ValueProp.Move)
     ]);
 
     protected override void OnUpgrade()

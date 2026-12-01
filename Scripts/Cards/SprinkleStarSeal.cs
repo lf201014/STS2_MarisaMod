@@ -3,8 +3,6 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace marisamod.Scripts.Cards
@@ -16,7 +14,7 @@ namespace marisamod.Scripts.Cards
         }
 
         protected override IEnumerable<DynamicVar> CanonicalVars => base.CanonicalVars.Concat([
-            new DynamicVar("Power", 99),
+            new DynamicVar("Power", 5),
             new CardsVar(2)
         ]);
 
@@ -30,7 +28,8 @@ namespace marisamod.Scripts.Cards
 
         protected override void OnUpgrade()
         {
-            EnergyCost.UpgradeBy(-1);
+            //EnergyCost.UpgradeBy(-1);
+            DynamicVars["Power"].UpgradeValueBy(3);
         }
 
         protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
