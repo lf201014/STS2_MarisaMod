@@ -6,7 +6,7 @@
   "version": "0.4.3b",
   "has_pck": true,
   "has_dll": true,
-  "min_game_version":"0.113.0",
+  "min_game_version":"0.111.0",
   "dependencies": [
     {
       "id":"BaseLib",
