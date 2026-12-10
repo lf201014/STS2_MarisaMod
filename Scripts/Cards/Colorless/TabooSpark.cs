@@ -1,5 +1,6 @@
 ﻿using BaseLib.Utils;
 using marisamod.Scenes.Vfx.HitVfx;
+using marisamod.Scenes.Vfx.SparkProjectile;
 using marisamod.Scripts.PatchesNModels;
 using marisamod.Scripts.Powers;
 using MegaCrit.Sts2.Core.Commands;
@@ -51,10 +52,12 @@ public class TabooSpark : AbstractAmplifiedCard
                 .WithHitVfxNode(t => SparkHitVfx.Create(NCombatRoom.Instance?.GetCreatureNode(t)!, "BurstSpark"))
                 .BeforeDamage(async delegate
                 {
-                    var nSweepingBeamVfx = NSweepingBeamVfx.Create(Owner.Creature, [cardPlay.Target])!;
-                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(nSweepingBeamVfx);
-                    await Cmd.Wait(0.5f);
-                }).Execute(choiceContext);
+                    var vfx = VfxSparkProjectile.Create(this, new(0.4f, 0.8f, 0.8f, 1.0f),
+                        NCombatRoom.Instance?.GetCreatureNode(cardPlay.Target)!);
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(vfx);
+                    await Cmd.Wait(vfx.VfxTime);
+                })
+                .Execute(choiceContext);
         }
         else
         {
