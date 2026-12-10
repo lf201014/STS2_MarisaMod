@@ -42,22 +42,29 @@ public class SwipedCardPower : AbstractMarisaPower
         return Task.CompletedTask;
     }
 
-    public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature,CardModel? source,
-        bool wasRemovalPrevented, float deathAnimLength)
+    public override Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? source,bool wasRemovalPrevented, float deathAnimLength)
     {
-        var player = Owner.Player;
-        if (player == null || _stolenCards == null || _stolenCards.Count == 0) return;
-
-        IRunState runState = CombatState.RunState;
-        foreach (var card in _stolenCards)
+        try
         {
-            if (card.DeckVersion == null) continue;
-            runState.AddCard(card.DeckVersion, player);
-            SpecialCardReward specialCardReward = new SpecialCardReward(card.DeckVersion, player);
-            specialCardReward.SetCustomDescriptionEncounterSource(ModelDb.Encounter<ThievingHopperWeak>().Id);
-            ((CombatRoom)runState.CurrentRoom!).AddExtraReward(player, specialCardReward);
+            var player = Owner.Player;
+            if (player == null || _stolenCards == null || _stolenCards.Count == 0) return Task.CompletedTask;
+
+            IRunState runState = CombatState.RunState;
+            foreach (var card in _stolenCards)
+            {
+                if (card.DeckVersion == null) continue;
+                runState.AddCard(card.DeckVersion, player);
+                SpecialCardReward specialCardReward = new SpecialCardReward(card.DeckVersion, player);
+                specialCardReward.SetCustomDescriptionEncounterSource(ModelDb.Encounter<ThievingHopperWeak>().Id);
+                ((CombatRoom)runState.CurrentRoom!).AddExtraReward(player, specialCardReward);
+            }
+            _stolenCards.Clear();
+            return Task.CompletedTask;
         }
-        _stolenCards.Clear();
+        catch (Exception exception)
+        {
+            return Task.FromException(exception);
+        }
     }
 
     public async Task Steal(CardModel card) 

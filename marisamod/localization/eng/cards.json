@@ -40,7 +40,7 @@
   "MARISAMOD-BLAZING_STAR.description": "Deal {Damage:diff()} damage. Add {Cards:diff()} [gold]Burns[/gold] into your [gold]Hand[/gold].\nAmplify {Energy:energyIcons()}: [gold]Stun[/gold] the enemy and [gold]Exhaust[/gold] this card.",
   "MARISAMOD-CASKET_OF_STAR.title": "Casket of Star",
   "MARISAMOD-CASKET_OF_STAR.description": "Whenever you gain 3 or more [gold]Block[/gold], add {IfUpgraded:show:an upgraded|a} [gold]Spark[/gold] into your [gold]Hand[/gold].",
-  "MARISAMOD-CHARGE_UP_SPRAY.title": "Charge-Up Spray",
+  "MARISAMOD-CHARGE_UP_SPRAY.title": "Charge-Up Spark",
   "MARISAMOD-CHARGE_UP_SPRAY.description": "Deal {Damage:diff()} damage.\nIf this card consumes [gold]Charge-Up[/gold], gain {Energy:energyIcons()} and draw 2 cards.",
   "MARISAMOD-COLLECTING_QUIRK.title": "Collecting Quirk",
   "MARISAMOD-COLLECTING_QUIRK.description": "For every {Div:diff()} relics you have, deal {Damage:diff()} damage to a random enemy.{InCombat:\n(Hits {CalculatedHits:diff()} {CalculatedHits:plural:time|times})|}",

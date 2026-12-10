@@ -27,7 +27,7 @@ public class StarlitPotion : AbstractMarisaCard
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new CardsVar(3)
+        new CardsVar(2)
     ];
 
     protected override void OnUpgrade()
@@ -35,7 +35,7 @@ public class StarlitPotion : AbstractMarisaCard
         //RemoveKeyword(CardKeyword.Exhaust);
         //EnergyCost.UpgradeBy(-1);
         //AddKeyword(CardKeyword.Retain);
-        DynamicVars.Cards.UpgradeValueBy(2);
+        DynamicVars.Cards.UpgradeValueBy(1);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
