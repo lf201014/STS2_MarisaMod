@@ -137,16 +137,14 @@ public class Entry
     {
         static void Postfix(NHandCardHolder __instance)
         {
-            if (__instance.CardNode == null) return;
-            if (__instance.CardNode.Model is not AbstractAmplifiedCard ampCard) return;
-            if ( __instance.CardNode.Model?.CanPlay() != true)
-            {
-                __instance.CardNode.CardHighlight.Modulate = NCardHighlight.playableColor;
-                return;
-            }
-            Color color = NCardHighlight.playableColor;
-            if (ampCard.AmplifiedInPreview) color = AbstractAmplifiedCard.AmplifiedGlowColor;
-            __instance.CardNode.CardHighlight.Modulate = color;
+            if (!__instance.IsNodeReady()) return;
+            if (!CombatManager.Instance.IsInProgress) return;
+            if (__instance.CardNode?.Model is not AbstractAmplifiedCard ampCard) return;
+
+            __instance.CardNode.CardHighlight.Modulate =
+                ampCard.CanPlay() && ampCard.AmplifiedInPreview
+                    ? AbstractAmplifiedCard.AmplifiedGlowColor
+                    : NCardHighlight.playableColor;
         }
     }
     #endregion
