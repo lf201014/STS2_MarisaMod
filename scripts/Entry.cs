@@ -163,13 +163,15 @@ public class Entry
             return true;
         }
     }
-    [HarmonyPatch(typeof(NDeckViewScreen), "_Ready")]
+    [HarmonyPatch(typeof(NDeckViewScreen), nameof(NDeckViewScreen._Ready))]
     public static class NDeckViewScreen__Ready_Patch
     {
-        static ShaderMaterial purpleBar = (ShaderMaterial)PreloadManager.Cache.GetMaterial("res://Materials/CardBanner/deck_screen_bar.tres");
-        private static void Postfix(NDeckViewScreen __instance,Godot.Control ____bg)
+        private const string PurpleBarPath =
+            "res://Materials/CardBanner/deck_screen_bar.tres";
+
+        private static void Postfix(Control ____bg)
         {
-            ____bg.Material = purpleBar;
+            ____bg.Material = PreloadManager.Cache.GetMaterial(PurpleBarPath);
         }
     }
     
