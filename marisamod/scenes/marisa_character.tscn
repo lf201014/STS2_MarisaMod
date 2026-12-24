@@ -1,10 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://84y224mf0nfe"]
+[gd_scene load_steps=2 format=3 uid="uid://84y224mf0nfe"]
 
-[ext_resource type="Script" uid="uid://d3lvlhdu7l32h" path="res://Scripts/Nodes/MehCreatureVisual.cs" id="1_nxcnd"]
 [ext_resource type="SpineSkeletonDataResource" uid="uid://cu3ev4rsolyws" path="res://marisamod/images/Export3/MarisaSkelNewTemp.tres" id="2_l5np2"]
 
 [node name="MarisaCharacter" type="Node2D"]
-script = ExtResource("1_nxcnd")
 
 [node name="Visuals" type="SpineSprite" parent="."]
 skeleton_data_res = ExtResource("2_l5np2")

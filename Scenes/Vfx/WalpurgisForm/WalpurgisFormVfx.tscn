@@ -1,0 +1,60 @@
+[gd_scene load_steps=11 format=3 uid="uid://6ulkfbqw4on7"]
+
+[ext_resource type="Shader" uid="uid://bw253iu3u11p" path="res://Materials/Shader/FormGlow/Glow.gdshader" id="1_osmkc"]
+[ext_resource type="Script" uid="uid://b7ligeru7eefu" path="res://Scenes/Vfx/WalpurgisForm/WalpurgisFormVfx.cs" id="1_uwiab"]
+[ext_resource type="Shader" uid="uid://dsm6wc70wmfai" path="res://Materials/Shader/FormGlow/FormGlow2.gdshader" id="2_q6w17"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_osmkc"]
+noise_type = 3
+fractal_weighted_strength = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_q6w17"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_osmkc")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q6w17"]
+resource_local_to_scene = true
+shader = ExtResource("1_osmkc")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_q6w17")
+shader_parameter/progress = 1.0
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_oqrg6"]
+specular_color = Color(1, 0.69, 0.69, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_q6w17"]
+noise_type = 3
+frequency = 0.03
+fractal_type = 3
+fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_uwiab"]
+resource_local_to_scene = true
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_q6w17")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uwiab"]
+resource_local_to_scene = true
+shader = ExtResource("2_q6w17")
+shader_parameter/progress = 1.0
+shader_parameter/powerRatio = 0.0
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_uwiab")
+
+[node name="WalpurgisFormVfx" type="Node2D"]
+script = ExtResource("1_uwiab")
+
+[node name="EffectCenter" type="Node2D" parent="."]
+position = Vector2(0, -182)
+
+[node name="Glow" type="Sprite2D" parent="EffectCenter"]
+material = SubResource("ShaderMaterial_q6w17")
+scale = Vector2(512, 512)
+texture = SubResource("CanvasTexture_oqrg6")
+
+[node name="Glow2" type="Sprite2D" parent="EffectCenter"]
+material = SubResource("ShaderMaterial_uwiab")
+scale = Vector2(640, 640)
+texture = SubResource("CanvasTexture_oqrg6")
