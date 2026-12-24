@@ -14,6 +14,8 @@ shader_parameter/glow_factor = 4.0
 shader_parameter/pulse_period = 4.5
 shader_parameter/pulse_amplitude = 0.25
 shader_parameter/Saturation = 0.2
+shader_parameter/draw_ratio = 0.40000001830148
+shader_parameter/fade_start = 0.8
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_tou1e"]
 
@@ -40,12 +42,14 @@ scale_curve = SubResource("CurveTexture_0rph7")
 resource_local_to_scene = true
 shader = ExtResource("1_0w0t3")
 shader_parameter/ray_count = 4.0
-shader_parameter/arm_factor = 2.43
+shader_parameter/arm_factor = 1.5
 shader_parameter/arm_factor2 = 0.7
 shader_parameter/glow_factor = 5.585
 shader_parameter/pulse_period = 4.5
 shader_parameter/pulse_amplitude = 0.1
 shader_parameter/Saturation = 0.8
+shader_parameter/draw_ratio = 0.50000002305148
+shader_parameter/fade_start = 0.8
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_0rph7"]
 
@@ -60,6 +64,8 @@ seamless = true
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mn5ci"]
 resource_local_to_scene = true
 shader = ExtResource("2_tou1e")
+shader_parameter/draw_ratio = 0.30000001355148
+shader_parameter/fade_start = 0.8
 shader_parameter/power = 1.0
 shader_parameter/noise_tex = SubResource("NoiseTexture2D_tou1e")
 
@@ -74,6 +80,8 @@ shader_parameter/glow_factor = 3.5
 shader_parameter/pulse_period = 4.5
 shader_parameter/pulse_amplitude = 0.25
 shader_parameter/Saturation = 0.8
+shader_parameter/draw_ratio = 0.60000002780148
+shader_parameter/fade_start = 0.8
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_n5gn5"]
 

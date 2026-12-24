@@ -21,7 +21,6 @@ shader_parameter/noise_tex = SubResource("NoiseTexture2D_q6w17")
 shader_parameter/progress = 1.0
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_oqrg6"]
-specular_color = Color(1, 0.69, 0.69, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_q6w17"]
 noise_type = 3

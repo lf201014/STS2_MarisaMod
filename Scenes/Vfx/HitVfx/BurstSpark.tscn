@@ -14,6 +14,8 @@ shader_parameter/spark_color = Color(0.4, 0.8, 0.8, 1)
 shader_parameter/rainbow_ratio = 0.2
 shader_parameter/Saturation = 0.2
 shader_parameter/size = 4500.0
+shader_parameter/draw_ratio = 0.35
+shader_parameter/fade_start = 0.8
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_qx57d"]
 
@@ -35,6 +37,8 @@ shader_parameter/spark_color = Color(0.4, 0.8, 0.8, 1)
 shader_parameter/rainbow_ratio = 0.2
 shader_parameter/Saturation = 0.5
 shader_parameter/size = 1500.0
+shader_parameter/draw_ratio = 0.35
+shader_parameter/fade_start = 0.8
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_qw6vr"]
 
@@ -66,6 +70,8 @@ shader_parameter/spark_color = Color(0.4, 0.8, 0.8, 1)
 shader_parameter/rainbow_ratio = 0.2
 shader_parameter/Saturation = 0.2
 shader_parameter/size = 2000.0
+shader_parameter/draw_ratio = 0.35
+shader_parameter/fade_start = 0.8
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_4ntfy"]
 

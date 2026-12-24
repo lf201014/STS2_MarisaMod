@@ -226,7 +226,7 @@ public partial class VfxSparkProjectile : Node2D
         var alpha = Mathf.Max(0f, 2.0f * (_fadeTimeLeft - 0.5f));
         SlugShader.SetShaderParameter("visible", alpha);
         TrailShader.SetShaderParameter("visible", alpha);
-        SlugShader.SetShaderParameter("projectile_speed", 0f);
+        //SlugShader.SetShaderParameter("projectile_speed", 0f);
         SlugShader.SetShaderParameter("explosion_progress", Mathf.Clamp(5.0*(1.0f-_fadeTimeLeft), 0.0f, 0.88f));
         
         if (_fadeTimeLeft < 0f)

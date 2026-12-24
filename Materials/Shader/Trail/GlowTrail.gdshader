@@ -13,10 +13,7 @@ float decay(float d,float d0, float f1)
 void fragment() {
 	// Called for every pixel the material is visible on.
 	float dy = abs(UV.y - 0.5);
-	float dx  = 1.0- UV.x;
 	float d0 = 0.25;
-	float f1 = 1.0;
-	float f2 =0.05;
 	float glow = decay(dy+d0,d0,2);
 	COLOR = spark_color * glow *visible;
 }

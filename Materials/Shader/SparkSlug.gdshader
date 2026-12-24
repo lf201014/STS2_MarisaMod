@@ -3,6 +3,7 @@ render_mode blend_add;
 
 #include "res://Materials/Shader/Common/Star.gdshaderinc"
 #include "res://Materials/Shader/Common/Ring.gdshaderinc"
+#include "res://Materials/Shader/Canvas.gdshaderinc"
 
 //颜色
 uniform float Saturation = 0.2f;
@@ -43,9 +44,11 @@ void vertex()
 }
 void fragment()
 {
-    vec2 uv = (UV - 0.5) * 2.0;
-    float r = length(uv);//0~1
-    float angle = atan(uv.y, uv.x);
+    vec2 coord = canvas_coord(UV);
+	float radius = length(coord);
+
+	float r = radius;
+	float angle = atan(coord.y, coord.x);
 	float angle_diff = abs(angle - PI/4.0);
 	float noise_scale = projectile_speed * 0.03*pow(angle_diff/PI,0.5)  + 0.08;
 	float stretch_coeff = projectile_speed * mix(1.0,0.1,turn_amount);
@@ -61,11 +64,14 @@ void fragment()
     float spark_d = star_distance(p, 0.4, 0.8);
 	float spark_size = explosion_curve(explosion_progress);
 	spark_d = max(0,spark_d - spark_size);
-    float spark_rays =explosion_progress* decay( spark_d,4.0,decay_f2,2.5);
+ 	float spark_rays = explosion_progress * max(
+    decay(spark_d, 4.0, decay_f2, 2.5),
+    0.0);
 	
 	rays += spark_rays;
 	vec3 color = spark_color.rgb *rays;
 	
 	color *= visible;
+	color *= canvas_fade(radius, 0.9);
     COLOR = vec4(color, 1.0);
 }

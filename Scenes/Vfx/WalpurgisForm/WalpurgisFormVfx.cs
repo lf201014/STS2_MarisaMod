@@ -45,6 +45,7 @@ public partial class WalpurgisFormVfx : NFormVfx
         creatureNode.Visuals.AddFormVfx(instance);
         instance.Glow1Shader.SetShaderParameter("progress", 0f);
         instance.Glow2Shader.SetShaderParameter("progress", 0f);
+        instance.UpdateShader();
         return instance;
     }
     private double _shaderUpdateTimer;

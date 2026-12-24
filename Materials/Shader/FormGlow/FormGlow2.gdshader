@@ -3,6 +3,7 @@ render_mode blend_add;
 
 #include "res://Materials/Shader/Common/Color.gdshaderinc"
 #include "res://Materials/Shader/Common/Ring.gdshaderinc"
+#include "res://Materials/Shader/Canvas.gdshaderinc"
 
 uniform float progress: hint_range(0.0, 1.0) = 0.0f;
 uniform float powerRatio: hint_range(0.0, 1.0) = 0;
@@ -18,16 +19,19 @@ vec3 ring(float angle,float dis,float radius)
 void vertex() {
 	//VERTEX *= (0.5+0.5* size);
 }
-void fragment()
-{
-    vec2 uv = (UV - 0.5) * 2.0;
-    float r = length(uv);//0~1
+void fragment() {
+    vec2 coord = canvas_coord(UV);
 
-	float total_spin = PI*1.25;
-    float angle = atan(uv.y, uv.x) ;
+    float radius = length(coord);
+    float angle = atan(coord.y, coord.x);
 
-	vec3 color = vec3(0,0,0);
-	color +=  ring(angle,r,0.4*progress);
-	
+    vec3 color = ring(
+        angle,
+        radius,
+        0.4 * progress
+    );
+
+    color *= canvas_fade(radius, 0.85);
+
     COLOR = vec4(color, 1.0);
 }

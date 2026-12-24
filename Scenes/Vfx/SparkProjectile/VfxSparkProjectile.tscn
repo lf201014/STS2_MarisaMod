@@ -38,8 +38,6 @@ shader_parameter/visible = 1.0
 shader_parameter/explosion_progress = 0.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_ikjg3"]
-subdivide_width = 10
-subdivide_depth = 10
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_0eixb"]
 
@@ -53,6 +51,8 @@ shader_parameter/spark_color = Color(0.4, 0.8, 0.8, 1)
 shader_parameter/rainbow_ratio = 0.2
 shader_parameter/Saturation = 0.2
 shader_parameter/size = 1500.0
+shader_parameter/draw_ratio = 0.2
+shader_parameter/fade_start = 0.8
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_cc6ra"]
 
@@ -76,7 +76,7 @@ texture = SubResource("CanvasTexture_0eixb")
 [node name="particles" type="GPUParticles2D" parent="."]
 material = SubResource("ShaderMaterial_ikjg3")
 emitting = false
-amount = 300
+amount = 100
 amount_ratio = 0.2
 texture = SubResource("CanvasTexture_cc6ra")
 lifetime = 0.8
