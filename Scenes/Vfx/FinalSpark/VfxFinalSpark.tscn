@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://broc7esm03vky"]
+[gd_scene load_steps=12 format=3 uid="uid://broc7esm03vky"]
 
 [ext_resource type="Script" uid="uid://dv7nxbfhc2bl4" path="res://Scenes/Vfx/FinalSpark/VfxFinalSpark.cs" id="1_5v5ju"]
 [ext_resource type="Shader" uid="uid://cudbkd68ilvyr" path="res://Materials/Shader/Beam/VfxFinalSparkBeam.gdshader" id="2_i6ppn"]
@@ -25,20 +25,11 @@ shader_parameter/progress = 1.0
 subdivide_width = 200
 subdivide_depth = 20
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_kdk1l"]
-noise_type = 3
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_g7d1y"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_kdk1l")
-
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_yiiou"]
 noise_type = 3
 seed = 140
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_kl131"]
-resource_local_to_scene = true
 noise = SubResource("FastNoiseLite_yiiou")
 seamless = true
 
@@ -61,7 +52,6 @@ material = SubResource("ShaderMaterial_m3hhr")
 position = Vector2(276.251, 0)
 scale = Vector2(551.4985, 109.38151)
 mesh = SubResource("QuadMesh_6t6qc")
-texture = SubResource("NoiseTexture2D_g7d1y")
 
 [node name="star" type="Sprite2D" parent="."]
 material = SubResource("ShaderMaterial_5v5ju")

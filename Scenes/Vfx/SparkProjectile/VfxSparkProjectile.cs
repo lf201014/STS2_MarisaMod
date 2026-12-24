@@ -28,6 +28,7 @@ public partial class VfxSparkProjectile : Node2D
     private float _chaseDuration = 0.15f;
     private float _chasingSpeedMixMin = 0.4f;
     private float _chasingDirMixMin = 0.4f;
+    private float _fadeStartSpeed;
     const float FadingDuration = 1f;
     #endregion
     public void SetAnimationParament(float dampingDuration = 0.15f, float chaseDuration = 0.15f,
@@ -79,6 +80,8 @@ public partial class VfxSparkProjectile : Node2D
     {
         SlugShader.SetShaderParameter("visible", 1.0);
         TrailShader.SetShaderParameter("visible", 1.0);
+        SlugShader.SetShaderParameter(
+            "explosion_progress", 0f);
     }
 
     public void StartDamping()
@@ -180,11 +183,14 @@ public partial class VfxSparkProjectile : Node2D
 
         // 速度混合：progress 0→1，时间从 ChaseDuration 到 0
         float progress = 1f - Mathf.Min(1f, _chaseTimeLeft / _chaseDuration);
-        float speedMix = Mathf.Clamp(progress + 0.4f, 0f, 1f);
+        float speedMix = Mathf.Clamp(
+            progress + _chasingSpeedMixMin,
+            0f, 1f);
         targetSpeed = Mathf.Lerp(oldSpeed, targetSpeed, speedMix);
         targetVelocity = targetVelocity.Normalized() * targetSpeed;
-
-        float dirMix = Mathf.Clamp(progress + 0.4f, 0f, 1f);
+        float dirMix = Mathf.Clamp(
+            progress + _chasingDirMixMin,
+            0f, 1f);
         Vector2 oldDirection = Velocity.LengthSquared() > 0.01f ? Velocity.Normalized() : targetVelocity.Normalized();
         Velocity = targetVelocity * dirMix + oldDirection * targetSpeed * (1f - dirMix);
     }
@@ -193,6 +199,10 @@ public partial class VfxSparkProjectile : Node2D
     {
         _state = ProjectileState.FadingOut;
         _fadeTimeLeft = FadingDuration;
+        _fadeStartSpeed = Mathf.Pow(
+            Mathf.Clamp(Velocity.Length() / _startSpeed, 0f, 1f),
+            0.4f);
+        Particles.Emitting = false;
         SparkHitVfx burst = GD.Load<PackedScene>("res://Scenes/Vfx/HitVfx/BurstSpark.tscn").Instantiate<SparkHitVfx>();
         burst.SetColor(Color);
         burst.Position = Position;
@@ -203,6 +213,16 @@ public partial class VfxSparkProjectile : Node2D
     {
         _fadeTimeLeft -= (float)delta;
 
+        float progress = Mathf.Clamp(
+            (FadingDuration - _fadeTimeLeft) / 0.15f,
+            0f, 1f);
+
+        float speed = _fadeStartSpeed *
+                      (1f - Mathf.SmoothStep(0f, 1f, progress));
+
+        SlugShader.SetShaderParameter(
+            "projectile_speed", speed);
+        Particles.Emitting = false;
         var alpha = Mathf.Max(0f, 2.0f * (_fadeTimeLeft - 0.5f));
         SlugShader.SetShaderParameter("visible", alpha);
         TrailShader.SetShaderParameter("visible", alpha);

@@ -44,6 +44,7 @@ subdivide_depth = 10
 [sub_resource type="CanvasTexture" id="CanvasTexture_0eixb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ikjg3"]
+resource_local_to_scene = true
 shader = ExtResource("5_qog2o")
 shader_parameter/arm_factor = 1.0
 shader_parameter/arm_factor2 = 0.4

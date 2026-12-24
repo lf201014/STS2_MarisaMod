@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://bha580jbc8kah"]
+[gd_scene load_steps=12 format=3 uid="uid://bha580jbc8kah"]
 
 [ext_resource type="Script" uid="uid://mb2x71m4mvtj" path="res://Scenes/Vfx/DarkSpark/VfxDarkSpark.cs" id="1_ush8r"]
 [ext_resource type="Shader" uid="uid://cw24ihvhvk5sk" path="res://Materials/Shader/Beam/VfxDarkSparkBeam.gdshader" id="2_ush8r"]
@@ -26,14 +26,6 @@ shader_parameter/size = 1.0
 subdivide_width = 160
 subdivide_depth = 20
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_kdk1l"]
-noise_type = 3
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_g7d1y"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_kdk1l")
-
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_ush8r"]
 noise_type = 3
 
@@ -60,7 +52,6 @@ material = SubResource("ShaderMaterial_m3hhr")
 position = Vector2(276.251, 0)
 scale = Vector2(551.4985, 109.38151)
 mesh = SubResource("QuadMesh_6t6qc")
-texture = SubResource("NoiseTexture2D_g7d1y")
 
 [node name="star" type="Sprite2D" parent="."]
 material = SubResource("ShaderMaterial_7sipw")

@@ -26,6 +26,7 @@ shader_parameter/SIZE = 1.0
 shader_parameter/DRAG = 7.5
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qx57d"]
+resource_local_to_scene = true
 shader = ExtResource("1_qx57d")
 shader_parameter/arm_factor = 1.0
 shader_parameter/arm_factor2 = 0.4
@@ -80,7 +81,7 @@ script = ExtResource("1_qw6vr")
 
 [node name="big" type="GPUParticles2D" parent="."]
 material = SubResource("ShaderMaterial_qw6vr")
-emitting = true
+emitting = false
 amount = 6
 texture = SubResource("CanvasTexture_qx57d")
 one_shot = true
@@ -99,7 +100,7 @@ process_material = SubResource("ParticleProcessMaterial_t4b0d")
 
 [node name="fade" type="GPUParticles2D" parent="."]
 material = SubResource("ShaderMaterial_t4b0d")
-emitting = true
+emitting = false
 amount = 20
 texture = SubResource("CanvasTexture_4ntfy")
 lifetime = 0.5

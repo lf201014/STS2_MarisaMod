@@ -30,6 +30,8 @@ public partial class StarlitVfx : Node2D
     public Vector2 Velocity = Vector2.Zero;
     public NCreature? NCreatureOwner;
     public StarlitPower? PowerOwner;
+    public bool IsFinishing =>
+        _exploding && _killAfterExplode;
     #endregion
     #region 
     private float _startSpeed;
@@ -102,7 +104,7 @@ public partial class StarlitVfx : Node2D
         UpdateWandering((float)delta);
         if (!_exploding) return;
         _explodeTime += (float)delta;
-        Ring.Scale *= 1.1f;
+        Ring.Scale *= Mathf.Pow(1.1f, (float)delta * 60f);
         RingShader.SetShaderParameter("power", 1.0f - _explodeTime);
         if (!(_explodeTime > 1.0f)) return;
         if (_killAfterExplode)
@@ -158,13 +160,14 @@ public partial class StarlitVfx : Node2D
         //if (darkVersion)instance.Particle.Material = 
         return instance;
     }
-    public static StarlitVfx Create(StarlitPower powerOwner,bool darkVersion = false)
+    public static StarlitVfx? Create(StarlitPower powerOwner,bool darkVersion = false)
     {
-        StarlitVfx vfx = Create(darkVersion);
-        //vfx.Position = ownerCreature.Hitbox.GlobalPosition + ownerCreature.Hitbox.Size / 2f + new Vector2(0,-10);
-        vfx.PowerOwner = powerOwner;
         var owner = powerOwner.Owner.GetCreatureNode();
-        if (owner == null) return vfx;
+        if (owner == null) return null;
+        StarlitVfx vfx = Create(darkVersion);
+        vfx.PowerOwner = powerOwner;
+        //vfx.Position = ownerCreature.Hitbox.GlobalPosition + ownerCreature.Hitbox.Size / 2f + new Vector2(0,-10);
+
         vfx.Position = owner.VfxSpawnPosition;
         vfx.NCreatureOwner = owner;
         NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(vfx);
