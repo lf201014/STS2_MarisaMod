@@ -11,7 +11,7 @@ namespace marisamod.Scenes.Vfx;
 
 public abstract partial class SparkBeamVfx : Node2D
 {
-    private const double FlareTime = 0.3;
+    private const double FlareTime = 0.35;
     private const double BeamTime = 0.5;
     private const double FadeTime = 0.2;
 
@@ -32,7 +32,9 @@ public abstract partial class SparkBeamVfx : Node2D
 
     private ShaderMaterial Star => _star ??=
         (ShaderMaterial)GetNode<Sprite2D>("star").Material;
-
+    private GpuParticles2D? _particles;
+    protected GpuParticles2D Particles =>
+        _particles ??= GetNode<GpuParticles2D>("GPUParticles2D");
     #endregion
 
     protected abstract float StarFadeEnd { get; }
@@ -42,6 +44,9 @@ public abstract partial class SparkBeamVfx : Node2D
     public override void _Ready()
     {
         _elapsed = 0;
+
+        Star.SetShaderParameter("released", false);
+        Particles.Restart();
         SetProgress(0f, 0f);
     }
 
@@ -53,17 +58,18 @@ public abstract partial class SparkBeamVfx : Node2D
         // 进入发射阶段时震屏一次
         if (previous < FlareTime && _elapsed >= FlareTime)
         {
+            Star.SetShaderParameter("released", true);
+
             NGame.Instance?.ScreenShake(
                 ShakeStrength.Medium,
                 ShakeDuration.Normal);
         }
-
         if (_elapsed < FlareTime)
         {
             // 蓄力阶段
             Star.SetShaderParameter(
                 "progress",
-                (float)(_elapsed / FlareTime) * 0.5f);
+                (float)(_elapsed / FlareTime));
         }
         else if (_elapsed < FadeStart)
         {
@@ -72,12 +78,11 @@ public abstract partial class SparkBeamVfx : Node2D
                 (_elapsed - FlareTime) / BeamTime);
 
             SetProgress(
-                Mathf.Min(1f, 0.5f + 2f * t),
+                1f,
                 Mathf.Min(1f, 4f * t));
         }
         else
         {
-            // 消散阶段
             float t = (float)(
                 (_elapsed - FadeStart) / FadeTime);
 

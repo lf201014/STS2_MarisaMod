@@ -19,4 +19,11 @@ public partial class VfxFinalSpark : SparkBeamVfx
         Vector2 start,
         Vector2 target) =>
         Spawn<VfxFinalSpark>(ScenePath, start, target);
+    public void EnableRainbowParticles()
+    {
+        var process =
+            (ShaderMaterial)Particles.ProcessMaterial;
+
+        process.SetShaderParameter("rainbow_particles", true);
+    }
 }
