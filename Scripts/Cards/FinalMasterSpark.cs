@@ -44,6 +44,7 @@ public class FinalMasterSpark : AbstractAmplifiedCard
                 {
                     vfx.ApplySizeFromDamage((int)DynamicVars.Damage.PreviewValue,30);
                     vfx.SetRainbowRatio(1.0f);
+                    vfx.EnableRainbowParticles();
                     NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(vfx);
                     await Cmd.Wait(VfxFinalSpark.VfxTime);
                 }

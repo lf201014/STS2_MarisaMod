@@ -31,9 +31,6 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.31764707, 1, 1, 1, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_aeals"]
 shader = ExtResource("5_ure17")
-shader_parameter/ring_radius = 0.1
-shader_parameter/ring_factor = 0.4
-shader_parameter/ring_brightness = 0.0
 shader_parameter/ray_count = 4.0
 shader_parameter/arm_factor = 1.0
 shader_parameter/arm_factor2 = 0.5
@@ -41,6 +38,8 @@ shader_parameter/glow_factor = 4.0
 shader_parameter/pulse_period = 3.5
 shader_parameter/pulse_amplitude = 0.25
 shader_parameter/Saturation = 0.2
+shader_parameter/draw_ratio = 0.50000002305148
+shader_parameter/fade_start = 0.8
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_5vydh"]
 

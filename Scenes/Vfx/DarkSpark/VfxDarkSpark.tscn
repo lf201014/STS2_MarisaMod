@@ -1,8 +1,10 @@
-[gd_scene load_steps=14 format=3 uid="uid://bha580jbc8kah"]
+[gd_scene load_steps=17 format=3 uid="uid://bha580jbc8kah"]
 
 [ext_resource type="Script" uid="uid://mb2x71m4mvtj" path="res://Scenes/Vfx/DarkSpark/VfxDarkSpark.cs" id="1_ush8r"]
 [ext_resource type="Shader" uid="uid://cw24ihvhvk5sk" path="res://Materials/Shader/Beam/VfxDarkSparkBeam.gdshader" id="2_ush8r"]
 [ext_resource type="Shader" uid="uid://c7hlodvfbdkk5" path="res://Materials/Shader/Spark/VfxDarkSparkStar.gdshader" id="3_4at4j"]
+[ext_resource type="Shader" uid="uid://3rosvqwhqpft" path="res://Materials/Shader/Spark/SparkDarkTrail.gdshader" id="4_invip"]
+[ext_resource type="Shader" uid="uid://reahjekfqoem" path="res://Materials/ParticleProcess/VfxFinalSparkFlareParticle.gdshader" id="5_invip"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_rwbm5"]
 
@@ -26,30 +28,51 @@ shader_parameter/size = 1.0
 subdivide_width = 160
 subdivide_depth = 20
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_kdk1l"]
-noise_type = 3
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_g7d1y"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_kdk1l")
-
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_ush8r"]
 noise_type = 3
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4at4j"]
-resource_local_to_scene = true
 noise = SubResource("FastNoiseLite_ush8r")
 seamless = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7sipw"]
+resource_local_to_scene = true
 shader = ExtResource("3_4at4j")
 shader_parameter/glow_factor = 4.5
 shader_parameter/progress = 0.0
 shader_parameter/size = 1.0
 shader_parameter/noise_tex = SubResource("NoiseTexture2D_4at4j")
+shader_parameter/released = false
+shader_parameter/star_ease = 1.5000000074506
+shader_parameter/charge_gain = 1.6
+shader_parameter/charge_drag = 12.0
+shader_parameter/inner_stop_radius = 0.01
+shader_parameter/outer_stop_radius = 0.022
+shader_parameter/charge_sharpness = 4.0
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_i3lip"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_invip"]
+resource_local_to_scene = true
+shader = ExtResource("4_invip")
+shader_parameter/head_radius = 28.000000409783
+shader_parameter/trail_width = 18.000000260771
+shader_parameter/trail_scale = 2.500000037253
+shader_parameter/trail_gain = 0.85
+shader_parameter/glow_gain = 0.45000000670554
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_invip"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x5jf8"]
+resource_local_to_scene = true
+shader = ExtResource("5_invip")
+shader_parameter/spark_color = Color(0.84789217, 0.9809212, 0.73115736, 1)
+shader_parameter/rainbow_particles = true
+shader_parameter/inner_radius = 160.0
+shader_parameter/outer_radius = 470.0
+shader_parameter/stop_radius = 20.0
+shader_parameter/stop_time = 0.29999999329439997
+shader_parameter/trail_time = 0.045
 
 [node name="VfxFinalSpark" type="Node2D"]
 scale = Vector2(5, 5)
@@ -60,9 +83,21 @@ material = SubResource("ShaderMaterial_m3hhr")
 position = Vector2(276.251, 0)
 scale = Vector2(551.4985, 109.38151)
 mesh = SubResource("QuadMesh_6t6qc")
-texture = SubResource("NoiseTexture2D_g7d1y")
 
 [node name="star" type="Sprite2D" parent="."]
 material = SubResource("ShaderMaterial_7sipw")
 scale = Vector2(2000, 2000)
 texture = SubResource("CanvasTexture_i3lip")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+material = SubResource("ShaderMaterial_invip")
+scale = Vector2(0.2, 0.2)
+emitting = false
+texture = SubResource("CanvasTexture_invip")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_rect = Rect2(-1150, -1150, 2300, 2300)
+local_coords = true
+process_material = SubResource("ShaderMaterial_x5jf8")
