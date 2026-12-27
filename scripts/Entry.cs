@@ -6,6 +6,7 @@ using marisamod.Scenes.Vfx.SparkProjectile;
 using marisamod.Scripts.Cards;
 using marisamod.Scripts.Cards.Colorless;
 using marisamod.Scripts.Characters;
+using marisamod.Scripts.Compatible;
 using marisamod.Scripts.PatchesNModels;
 using marisamod.Scripts.Powers;
 using marisamod.Scripts.Relics;
@@ -163,6 +164,29 @@ public class Entry
             return true;
         }
     }
+
+    #region Compatible
+    [HarmonyPatch(typeof(AbstractModel), nameof(AbstractModel.AfterDeath))]
+    private static class AfterDeathCompatiblePatch
+    {
+        [HarmonyPrefix]
+        private static bool Prefix(
+            AbstractModel __instance,
+            Creature creature,
+            bool wasRemovalPrevented,
+            ref Task __result)
+        {
+            if (__instance is not IMarisaAfterDeathCompatible listener)
+                return true;
+
+            __result = listener.HandleDeath(
+                creature, wasRemovalPrevented);
+
+            return false;
+        }
+    }
+    #endregion
+    
     [HarmonyPatch(typeof(NDeckViewScreen), nameof(NDeckViewScreen._Ready))]
     public static class NDeckViewScreen__Ready_Patch
     {

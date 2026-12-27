@@ -27,7 +27,7 @@ public class OrrerysUniversePower : AbstractMarisaPower
             var creature = base.Owner.Player?.RunState.Rng.CombatTargets.NextItem(Owner.CombatState?.HittableEnemies);
             if (creature != null)
             {
-                VfxCmd.PlayOnCreatureCenter(creature, "vfx/vfx_attack_blunt");
+                VfxCmd.PlayOnCreatureCenters([creature], "vfx/vfx_attack_blunt");
                 _ = CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), creature, Amount, ValueProp.Unpowered, base.Owner);
             }
         }
