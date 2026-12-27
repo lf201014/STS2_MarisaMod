@@ -1,3 +1,4 @@
+using BaseLib.Abstracts;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -11,7 +12,7 @@ using MegaCrit.Sts2.Core.Saves.Runs;
 namespace marisamod.Scripts.Relics;
 
 [Pool(typeof(EventRelicPool))]
-public class BreadOfAWashokuLover : AbstractMarisaRelic
+public class BreadOfAWashokuLover : AbstractMarisaRelic, ITrashHeapRelic
 {
     public override RelicRarity Rarity => RelicRarity.Event;
 

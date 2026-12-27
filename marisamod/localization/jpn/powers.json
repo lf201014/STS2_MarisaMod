@@ -94,5 +94,15 @@
   "MARISAMOD-WALPURGISNACHT_AMP_POWER.smartDescription": "ターン開始時、手札のランダムなカード[blue]{Amount}[/blue]{Amount:plural:枚|枚}に[gold]星明かり[/gold]を[gold]エンチャント[/gold]する。",
   "MARISAMOD-SWIPED_CARD_POWER.description": "このカードは盗まれている。戦闘終了後に返される。",
   "MARISAMOD-SWIPED_CARD_POWER.smartDescription": "このカードは盗まれている。戦闘終了後に返される。",
-  "MARISAMOD-SWIPED_CARD_POWER.title": "盗まれたカード"
+  "MARISAMOD-SWIPED_CARD_POWER.title": "盗まれたカード",
+  "MARISAMOD-HOUKAI_POWER.description": "This creature will take extra damage from amplified [gold]Taboo Spark[/gold].",
+  "MARISAMOD-HOUKAI_POWER.smartDescription": "This creature will take [blue]{Amount}[/blue] extra damage from amplified [gold]Taboo Spark[/gold].",
+  "MARISAMOD-HOUKAI_POWER.title": "Houkai",
+  "MARISAMOD-PRISMATIC_NEBULAR_POWER.description": "Whenever you apply [gold]Starlit[/gold] to yourself, apply to other players too.",
+  "MARISAMOD-PRISMATIC_NEBULAR_POWER.smartDescription": "Whenever you apply [gold]Starlit[/gold] to yourself, apply {Amount:plural:same amount|{Amount} times that amount} [gold]Starlit[/gold] to other players.",
+  "MARISAMOD-PRISMATIC_NEBULAR_POWER.title": "Prismatic Nebular",
+  "MARISAMOD-HEAT_DEATH_OF_UNIVERSE_POWER.description": "Choose any number of cards to [gold]Exhaust[/gold] at the end of this turn.",
+  "MARISAMOD-HEAT_DEATH_OF_UNIVERSE_POWER.smartDescription": "Choose any number of cards to [gold]Exhaust[/gold] at the end of this turn.",
+  "MARISAMOD-HEAT_DEATH_OF_UNIVERSE_POWER.title": "Heat Death Of Universe",
+  "MARISAMOD-HEAT_DEATH_OF_UNIVERSE_POWER.selectionScreenPrompt": "Choose cards to [gold]exhaust[/gold]"
 }

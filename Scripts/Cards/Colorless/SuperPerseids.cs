@@ -11,14 +11,15 @@ namespace marisamod.Scripts.Cards.Colorless;
 [Pool(typeof(TokenCardPool))]
 public class SuperPerseids : AbstractMarisaCard
 {
-    public SuperPerseids() : base(0, CardType.Attack, CardRarity.Token, TargetType.RandomEnemy)
+    public SuperPerseids() : base(0, CardType.Skill, CardRarity.Token, TargetType.Self)
     {
     }
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(5, ValueProp.Move),
-        new RepeatVar(3)
+        //new DamageVar(5, ValueProp.Move),
+        //new RepeatVar(3)
+        new BlockVar(12,ValueProp.Move)
     ];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
@@ -29,14 +30,13 @@ public class SuperPerseids : AbstractMarisaCard
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Repeat.UpgradeValueBy(1);
+        //DynamicVars.Repeat.UpgradeValueBy(4);
+        DynamicVars.Block.UpgradeValueBy(4);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await DamageCmd.Attack(DynamicVars.Damage.BaseValue).WithHitCount(DynamicVars.Repeat.IntValue).FromCard(this,cardPlay)
-            .TargetingRandomOpponents(CombatState!)
-            .WithHitFx("vfx/vfx_attack_slash")
-            .Execute(choiceContext);
+        await base.OnPlay(choiceContext, cardPlay);
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
     }
 }

@@ -151,15 +151,15 @@ public class Entry
     [HarmonyPatch(typeof(CardModel), nameof(CardModel.FrameMaterial), MethodType.Getter)]
     class FrameMaterialPatch
     {
-        private static readonly List<CardRarity> characterCard = [CardRarity.Basic,CardRarity.Common,CardRarity.Uncommon,CardRarity.Rare];
         static bool Prefix(CardModel __instance, ref Material __result)
         {
-            if (__instance is AbstractMarisaCard && characterCard.Contains(__instance.Rarity) )
+            if (__instance is AbstractMarisaCard &&
+                __instance.VisualCardPool is MarisaCardPool)
             {
                 __result = null;
                 return false;
             }
-            
+
             return true;
         }
     }
@@ -497,6 +497,7 @@ public class Entry
     //     }
     // }
 
+    /*
     [HarmonyPatch(typeof(TrashHeap),"Relics",MethodType.Getter)]
     public static class TrashHeapRelicPatch
     {
@@ -514,9 +515,10 @@ public class Entry
         static void AddCard(ref CardModel[] __result)
         {
             __result = __result.Concat([ModelDb.Card<Acceleration>()]).ToArray();
+            __result = __result.Concat([ModelDb.Card<StarBarrage>()]).ToArray();
         }
     }
-
+*/
     // [HarmonyPatch(typeof(EnergyIconHelper), nameof(EnergyIconHelper.GetPath), typeof(string))]
     // internal static class EnergyIconHelperGetPathPatch
     // {

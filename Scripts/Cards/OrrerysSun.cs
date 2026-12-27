@@ -19,7 +19,7 @@ namespace marisamod.Scripts.Cards
 
         protected override void OnUpgrade()
         {
-            DynamicVars["Power"].UpgradeValueBy(3);
+            DynamicVars["Power"].UpgradeValueBy(2);
         }
 
         protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
