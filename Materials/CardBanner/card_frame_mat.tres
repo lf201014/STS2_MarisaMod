@@ -4,6 +4,6 @@
 
 [resource]
 shader = ExtResource("1_g4a35")
-shader_parameter/h = 0.70000003325
+shader_parameter/h = 1.0
 shader_parameter/s = 1.0
 shader_parameter/v = 1.0
