@@ -6,10 +6,12 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Enchantments;
 using MegaCrit.Sts2.Core.Nodes.Combat;
+using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.ValueProps;
 
@@ -53,11 +55,20 @@ public class StarlitPower : AbstractMarisaPower
         UpdateVfx();
         return Task.CompletedTask;
     }
+    public override Task AfterRemoved(Creature oldOwner)
+    {
+        if (Vfx.IsValid() && !Vfx.IsFinishing)
+            Vfx.QueueFreeSafely();
 
+        Vfx = null;
+
+        return Task.CompletedTask;
+    }
     public override Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
     {
         //CalculateVars();
-        UpdateVfx();
+        if (power == this)
+            UpdateVfx();
         return Task.CompletedTask;
     }
 
@@ -77,8 +88,9 @@ public class StarlitPower : AbstractMarisaPower
 
     public void UpdateVfx()
     {
-        Vfx ??= StarlitVfx.Create(this);
-        if (!GodotObject.IsInstanceValid(Vfx)) return;
-        Vfx.ApplySize(Amount);
+        if (!Vfx.IsValid())
+            Vfx = StarlitVfx.Create(this);
+
+        Vfx?.ApplySize(Amount);
     }
 }

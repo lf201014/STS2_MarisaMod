@@ -16,6 +16,7 @@ point_count = 4
 curve = SubResource("Curve_smbkl")
 
 [resource]
+resource_local_to_scene = true
 lifetime_randomness = 0.2
 particle_flag_disable_z = true
 emission_shape = 3

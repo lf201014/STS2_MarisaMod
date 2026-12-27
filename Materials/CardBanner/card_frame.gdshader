@@ -24,7 +24,9 @@ void fragment() {
 	
 	vec3 top = vec3(0.75,0.9,0.1);
 	vec3 bottom = vec3(0.55,1.0,1.2);	
-	float mix_ratio = mix(1,UV.y,pow(col.y,0.1));
+	float brightness = clamp(col.x, 0.0, 1.0);
+	float mix_ratio = mix(
+    1.0, UV.y, pow(brightness, 0.1));
 	vec3 hsv = mix(top,bottom,mix_ratio);
 	
     float hue = 1.0 - hsv.x;
