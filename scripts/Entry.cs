@@ -23,6 +23,8 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Models;
@@ -36,6 +38,7 @@ using MegaCrit.Sts2.Core.Multiplayer.Game.PeerInput;
 using MegaCrit.Sts2.Core.Nodes.Cards;
 using MegaCrit.Sts2.Core.Nodes.Cards.Holders;
 using MegaCrit.Sts2.Core.Nodes.Combat;
+using MegaCrit.Sts2.Core.Nodes.Relics;
 using MegaCrit.Sts2.Core.Nodes.Screens;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves.Managers;
@@ -165,6 +168,62 @@ public class Entry
         }
     }
 
+    #region Temporary Relic
+    [HarmonyPatch(typeof(NRelic), "Reload")]
+    [HarmonyPatch(typeof(NRelic), "Reload")]
+    public static class TemporaryRelicOutlinePatch
+    {
+        [HarmonyPostfix]
+        private static void Postfix(
+            NRelic __instance,
+            RelicModel? ____model)
+        {
+            if (!__instance.IsNodeReady() || ____model == null)
+                return;
+
+            var outline = __instance.Outline;
+
+            if (outline == null || !outline.Visible)
+                return;
+
+            if (!____model.IsTemporary())
+                return;
+
+            outline.SelfModulate =
+                new Color(0.4f, 0.9f, 1f, 1f);
+
+            outline.Scale = Vector2.One * 1.08f;
+        }
+    }
+    [HarmonyPatch(
+        typeof(RelicModel),
+        nameof(RelicModel.HoverTips),
+        MethodType.Getter)]
+    public static class TemporaryRelicHoverTipsPatch
+    {
+        [HarmonyPostfix]
+        private static void Postfix(
+            RelicModel __instance,
+            ref IEnumerable<IHoverTip> __result)
+        {
+            if (!__instance.IsTemporary())
+                return;
+
+            __result = __result.Append(
+                new HoverTip(
+                    new LocString(
+                        "relics",
+                        "MARISAMOD-TEMPORARY_RELIC.title"),
+                    new LocString(
+                        "relics",
+                        "MARISAMOD-TEMPORARY_RELIC.description")
+                )
+            );
+        }
+    }
+    #endregion
+    
+    
     #region Compatible
     [HarmonyPatch(typeof(AbstractModel), nameof(AbstractModel.AfterDeath))]
     private static class AfterDeathCompatiblePatch

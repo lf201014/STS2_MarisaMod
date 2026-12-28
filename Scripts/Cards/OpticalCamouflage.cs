@@ -13,6 +13,7 @@ public class OpticalCamouflage:AbstractMarisaCard
     public OpticalCamouflage(): base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
     }
+    public override bool GainsBlock => true;
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new BlockVar(5,ValueProp.Move)
     ];

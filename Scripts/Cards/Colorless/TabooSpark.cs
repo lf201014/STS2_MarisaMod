@@ -34,7 +34,11 @@ public class TabooSpark : AbstractAmplifiedCard
     protected override HashSet<CardTag> CanonicalTags => [MarisaCardTags.Spark];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<HoukaiPower>()];
 
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    public override IEnumerable<CardKeyword> CanonicalKeywords =>
+        base.CanonicalKeywords.Concat(
+        [
+            CardKeyword.Exhaust
+        ]);
 
     protected override void OnUpgrade()
     {

@@ -32,5 +32,7 @@
   "MARISAMOD-BREAD_OF_A_WASHOKU_LOVER.title": "和食派のパン",
   "MARISAMOD-BREAD_OF_A_WASHOKU_LOVER.description": "[gold]呪い[/gold]または[gold]状態異常[/gold]を[gold]廃棄[/gold]するたび、[gold]HP[/gold]を[blue]1[/blue]回復する。\nこの効果が13回発動すると最大HPが[blue]13[/blue]増え、このレリックは効果を失う。",
   "MARISAMOD-BREAD_OF_A_WASHOKU_LOVER.flavor": "「今まで食べたパンの枚数を覚えている？」\n「13枚。私は和食派ですわ」",
-  "SEA_GLASS.MARISA_CHARACTER.title": "星明かりのガラス"
+  "SEA_GLASS.MARISA_CHARACTER.title": "星明かりのガラス",
+  "MARISAMOD-TEMPORARY_RELIC.title": "Temporary Relic",
+  "MARISAMOD-TEMPORARY_RELIC.description": "Granted by Prop Bag. Removed at the end of combat or upon death."
 }

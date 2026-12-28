@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using marisamod.Scripts.Powers;
 using marisamod.Scripts.Relics;
 using MegaCrit.Sts2.Core.Audio.Debug;
@@ -141,6 +142,7 @@ public class PropBag : AbstractMarisaCard
     private static async Task<RelicModel> Obtain(RelicModel relic, Player player, int index = -1)
     {
         relic.AssertMutable();
+        relic.MarkTemporary();
         var runState = player.RunState;
         // runState.CurrentMapPointHistoryEntry?.GetEntry(player.NetId).RelicChoices.Add(new ModelChoiceHistoryEntry(relic.Id, wasPicked: true));
         player.AddRelicInternal(relic, index);
@@ -159,5 +161,21 @@ public class PropBag : AbstractMarisaCard
         relic.FloorAddedToDeck = runState.TotalFloor;
         await relic.AfterObtained();
         return relic;
+    }
+}
+
+public static class TemporaryRelicHelper
+{
+    private static readonly ConditionalWeakTable<RelicModel, object>
+        TemporaryRelics = new();
+
+    public static void MarkTemporary(this RelicModel relic)
+    {
+        TemporaryRelics.GetValue(relic, _ => new object());
+    }
+
+    public static bool IsTemporary(this RelicModel relic)
+    {
+        return TemporaryRelics.TryGetValue(relic, out _);
     }
 }

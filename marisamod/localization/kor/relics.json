@@ -32,5 +32,7 @@
   "MARISAMOD-BREAD_OF_A_WASHOKU_LOVER.title": "일식 애호가의 빵",
   "MARISAMOD-BREAD_OF_A_WASHOKU_LOVER.description": "[gold]저주[/gold]나 [gold]상태[/gold] 카드를 [gold]소멸[/gold]시킬 때 [gold]HP[/gold] [blue]1[/blue]을 [gold]회복[/gold]합니다.\n13번 발동하면 최대 HP [blue]13[/blue]을 얻고, 이 유물은 더 이상 작동하지 않습니다.",
   "MARISAMOD-BREAD_OF_A_WASHOKU_LOVER.flavor": "\"지금까지 빵을 몇 조각이나 먹었는지 기억나?\"\n\"열세 조각. 난 일식파거든.\"",
-  "SEA_GLASS.MARISA_CHARACTER.title": "별빛 유리"
+  "SEA_GLASS.MARISA_CHARACTER.title": "별빛 유리",
+  "MARISAMOD-TEMPORARY_RELIC.title": "Temporary Relic",
+  "MARISAMOD-TEMPORARY_RELIC.description": "Granted by Prop Bag. Removed at the end of combat or upon death."
 }

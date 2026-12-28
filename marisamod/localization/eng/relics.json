@@ -32,5 +32,7 @@
   "MARISAMOD-BREAD_OF_A_WASHOKU_LOVER.title": "Bread of a Washoku Lover",
   "MARISAMOD-BREAD_OF_A_WASHOKU_LOVER.description": "Heal [blue]1[/blue] [gold]Hp[/gold] when you [gold]Exhaust[/gold] a [gold]Curse[/gold] or [gold]Status[/gold].\nWhen triggered 13 times, you gain [blue]13[/blue] max Hp,and this relic no longer works.",
   "MARISAMOD-BREAD_OF_A_WASHOKU_LOVER.flavor": "\"Can you remember how many slices of bread you have eaten until now?\"\n\"Thirteen. I prefer Japanese food.\"",
-  "SEA_GLASS.MARISA_CHARACTER.title": "Starlit Glass"
+  "SEA_GLASS.MARISA_CHARACTER.title": "Starlit Glass",
+  "MARISAMOD-TEMPORARY_RELIC.title": "Temporary Relic",
+  "MARISAMOD-TEMPORARY_RELIC.description": "Granted by Prop Bag. Removed at the end of combat or upon death."
 }

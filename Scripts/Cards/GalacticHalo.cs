@@ -13,7 +13,7 @@ public class GalacticHalo : AbstractMarisaCard
     public GalacticHalo() : base(2, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
     }
-
+    public override bool GainsBlock => true;
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new BlockVar(13, ValueProp.Move),

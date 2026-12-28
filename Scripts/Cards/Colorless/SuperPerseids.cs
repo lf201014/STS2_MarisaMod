@@ -21,7 +21,7 @@ public class SuperPerseids : AbstractMarisaCard
         //new RepeatVar(3)
         new BlockVar(12,ValueProp.Move)
     ];
-
+    public override bool GainsBlock => true;
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
     [
         CardKeyword.Exhaust,
