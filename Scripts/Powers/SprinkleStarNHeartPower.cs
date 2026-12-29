@@ -13,7 +13,7 @@ public class SprinkleStarNHeartPower : AbstractMarisaPower
 
     public override async Task AfterSideTurnEndLate(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
-        if (side == Owner.Side)
+        if (side == Owner.Side && participants.Contains(Owner))
         {
             await PowerCmd.TickDownDuration(this);
         }

@@ -1,8 +1,8 @@
 {
     "MARISAMOD-SPARK.description": "이 카드는 스파크 카드입니다.",
     "MARISAMOD-SPARK.title": "스파크",
-    "MARISAMOD-AMPLIFY.description": "에너지가 충분할 때, 추가 에너지를 소모하여 추가 효과를 발동합니다.",
+    "MARISAMOD-AMPLIFY.description": "If you have enough [gold]Energy[/gold], this card spends additional [gold]Energy[/gold] to trigger an extra effect.",
     "MARISAMOD-AMPLIFY.title": "증폭",
-    "MARISAMOD-STEAL.description": "다른 모든 플레이어의 [gold]뽑을 카드 더미[/gold]에서 카드를 훔칩니다.\n토큰 카드는 절대 훔치지 않습니다. [blue]인챈트[/blue]가 없는 카드를 우선합니다. 각 희귀도의 우선순위는 다음과 같습니다: 먼저 [blue]고급[/blue] 카드를 훔치고, 그다음 [gold]희귀[/gold]/일반/[green]이벤트[/green] 카드, 그다음 기본/[purple]퀘스트[/purple] 카드, 마지막으로 [gold]태고[/gold]이거나 [blue]인챈트[/blue]가 있는 카드를 훔칩니다. 어느 것도 해당하지 않으면 [gold]뽑을 카드 더미[/gold]에 있는 토큰이 아닌 모든 카드 중에서 무작위로 하나를 선택합니다.",
-    "MARISAMOD-STEAL.title": "카드 훔치기"
+    "MARISAMOD-STEAL.description": "Remove a random card from that player’s [gold]Draw Pile[/gold] and add it to your [gold]Hand[/gold]. Only cards from their deck are eligible, excluding [orange]Quest[/orange] cards.\nPriority (highest first):\n1. [blue]Uncommon[/blue]\n2. [gold]Rare[/gold], Common, or [green]Event[/green]\n3. Basic\n4. [gold]Ancient[/gold]\nTreat [purple]Imbued[/purple] cards as [gold]Ancient[/gold] for this effect.",
+    "MARISAMOD-STEAL.title": "Steal"
 }

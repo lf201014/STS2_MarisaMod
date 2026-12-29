@@ -22,6 +22,10 @@ namespace marisamod.Scripts.Cards.Colorless
         protected override IEnumerable<DynamicVar> CanonicalVars =>
         [
             new BlockVar(3, ValueProp.Move),
+            new CalculationBaseVar(0),
+            new CalculationExtraVar(1),
+            new CalculatedBlockVar(ValueProp.Move).WithMultiplier((card, _) =>
+                card.DynamicVars.Block.BaseValue * PileType.Hand.GetPile(card.Owner).Cards.Count(c => c != card)),
             new CardsVar(4)
         ];
 

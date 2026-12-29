@@ -135,7 +135,7 @@ namespace marisamod.Scripts.Powers
 
         public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
         {
-            if (side == Owner.Side)
+            if (side == Owner.Side && participants.Contains(Owner))
             {
                 _triggerFlag = false;
             }
@@ -145,7 +145,9 @@ namespace marisamod.Scripts.Powers
 
         public override async Task AfterCardExhausted(PlayerChoiceContext choiceContext, CardModel card, bool causedByEthereal)
         {
-            if (card.Type is CardType.Curse or CardType.Status && !_triggerFlag)
+            if (!_triggerFlag && card.Type is (CardType.Curse or CardType.Status)
+                && (CombatState.CurrentSide != CombatSide.Player ||
+                    (Owner.Player is { } player && CombatManager.Instance.IsPartOfPlayerTurn(player))))
             {
                 _triggerFlag = true;
                 await PowerCmd.Apply<FlightPower>(choiceContext, Owner, Amount, Owner, null);
