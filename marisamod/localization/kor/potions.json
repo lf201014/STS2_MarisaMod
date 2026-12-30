@@ -5,7 +5,7 @@
   "MARISAMOD-LOVE_COLOURED_POTION.description": "[gold]충전[/gold] [blue]8[/blue]을 얻습니다.",
   "MARISAMOD-LOVE_COLOURED_POTION.selectionScreenPrompt": "[gold]소멸[/gold]할 카드를 원하는 만큼 선택하세요.",
   "MARISAMOD-LOVE_COLOURED_POTION.title": "사랑빛 물약",
-  "MARISAMOD-SHROOM_BREW.description": "[gold]패[/gold]의 카드 한 장을 [gold]소멸[/gold]시킵니다.\n이 물약의 효과는 [gold]소멸[/gold]시킨 카드의 종류에 따라 달라집니다:\n[gold]공격[/gold]: [blue]3[/blue]의 [gold]힘[/gold]을 얻습니다;\n[gold]스킬[/gold]: [blue]3[/blue]의 [gold]민첩[/gold]을 얻습니다;\n[gold]파워[/gold]: [blue]2[/blue]장을 뽑고 {Energy:energyIcons()}를 얻습니다;\n[gold]상태[/gold]: [blue]5[/blue]의 [gold]재생[/gold]을 얻습니다;\n[gold]저주[/gold]: [blue]1[/blue]의 [gold]버퍼[/gold]를 얻습니다;\n[gold]퀘스트[/gold]: [blue]70[/blue] [gold]골드[/gold]를 얻습니다;",
+  "MARISAMOD-SHROOM_BREW.description": "[gold]Exhaust[/gold] a card in your [gold]Hand[/gold].\nThe effect depends on the type of card [gold]Exhausted[/gold]:\n[gold]Attack[/gold]: Gain [blue]3[/blue] [gold]Strength[/gold].\n[gold]Skill[/gold]: Gain [blue]3[/blue] [gold]Dexterity[/gold].\n[gold]Power[/gold]: Draw [blue]2[/blue] cards and gain {Energy:energyIcons()}.\n[gold]Status[/gold]: Gain [blue]5[/blue] [gold]Regen[/gold].\n[gold]Curse[/gold]: Gain [blue]1[/blue] [gold]Buffer[/gold].\n[gold]Quest[/gold]: Gain [blue]70[/blue] [gold]Gold[/gold].",
   "MARISAMOD-SHROOM_BREW.selectionScreenPrompt": "[gold]소멸[/gold]시킬 카드 한 장을 선택하세요.",
   "MARISAMOD-SHROOM_BREW.title": "버섯 양조액"
 }

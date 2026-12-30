@@ -1,8 +1,8 @@
 {
     "MARISAMOD-SPARK.description": "This card is a Spark card.",
     "MARISAMOD-SPARK.title": "Spark",
-    "MARISAMOD-AMPLIFY.description": "When you have enough energy, spend additional energy to activate its effect.",
+    "MARISAMOD-AMPLIFY.description": "If you have enough [gold]Energy[/gold], this card spends additional [gold]Energy[/gold] to trigger an extra effect.",
     "MARISAMOD-AMPLIFY.title": "Amplify",
-    "MARISAMOD-STEAL.description": "Steal a card from the [gold]draw pile[/gold] all other players.\nToken will never be stolen. Prioritize cards without [blue]enchantments[/blue]. The priority of each rarity level is as follows: first steal the [blue] uncommon [/blue] card, followed by the [gold] rare[/gold]/common/[green]event [/green] card, then the basic/[pure]task[/purple] card, and finally the card that is either[gold] ancient[/gold] or with [blue]enchantment[/blue]. When none of them are satisfied, a random card will be selected from all non-token cards in the [gold]draw pile[/gold].",
-    "MARISAMOD-STEAL.title": "steal card"
+    "MARISAMOD-STEAL.description": "Remove a random card from that player’s [gold]Draw Pile[/gold] and add it to your [gold]Hand[/gold]. Only cards from their deck are eligible, excluding [orange]Quest[/orange] cards.\nPriority (highest first):\n1. [blue]Uncommon[/blue]\n2. [gold]Rare[/gold], Common, or [green]Event[/green]\n3. Basic\n4. [gold]Ancient[/gold]\nTreat [purple]Imbued[/purple] cards as [gold]Ancient[/gold] for this effect.",
+    "MARISAMOD-STEAL.title": "Steal"
 }

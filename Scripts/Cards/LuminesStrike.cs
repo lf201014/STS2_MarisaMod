@@ -86,7 +86,8 @@ public class LuminesStrike : AbstractMarisaCard
     [
         new CalculationBaseVar(6),
         new ExtraDamageVar(6),
-        new CalculatedDamageVar(ValueProp.Move).WithMultiplier((card, _) => CombatManager.Instance.History.Entries.Count(x => x is CardGeneratedEntry { Card: Burn })),
+        new CalculatedDamageVar(ValueProp.Move).WithMultiplier((card, _) => CombatManager.Instance.History.Entries
+            .OfType<CardGeneratedEntry>().Count(entry => entry.Creator == card.Owner && entry.Card is Burn)),
         new CardsVar(1)
     ];
 

@@ -1,7 +1,8 @@
 ﻿using MegaCrit.Sts2.Core.CardSelection;
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 
@@ -12,34 +13,56 @@ public class HeatDeathOfUniversePower : AbstractMarisaPower
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
 
-    public Creature PowerTarget;
+    private Creature? _chargeRecipient;
 
-    public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
+    public void SetRecipient(Creature recipient)
     {
-        if (side != Owner.Side)
-        {
-            return;
-        }
-
-        if (Owner.Player != null)
-        {
-            var sum = 0;
-            foreach (var item in await CardSelectCmd.FromHand(choiceContext, Owner.Player, new CardSelectorPrefs(SelectionScreenPrompt, 0, 99), null, this))
-            {
-                await CardCmd.Exhaust(choiceContext, item);
-                sum += 1;
-            }
-
-            if (PowerTarget != null)
-                await PowerCmd.Apply<ChargeUpPower>(choiceContext, PowerTarget, sum, Owner, null);
-        }
+        _chargeRecipient = recipient;
     }
 
-    public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
+    public override async Task AfterAutoPostPlayPhaseEntered(
+        PlayerChoiceContext choiceContext,
+        Player player)
     {
-        if (side == Owner.Side)
+        if (player != Owner.Player || Owner.GetPower<HeatDeathOfUniversePower>() != this)
+            return;
+
+        // Consume only this player's pending effect. A later play can create a new one.
+        var recipient = _chargeRecipient;
+        await PowerCmd.Remove(this);
+
+        if (!Owner.IsAlive || recipient == null || !recipient.IsAlive)
+            return;
+
+        var selected = await CardSelectCmd.FromHand(
+            choiceContext,
+            player,
+            new CardSelectorPrefs(SelectionScreenPrompt, 0, 99),
+            null,
+            this);
+
+        var count = 0;
+
+        foreach (var card in selected.ToArray())
         {
-            await PowerCmd.Remove(this);
+            if (card.Owner != player || card.Pile?.Type != PileType.Hand)
+                continue;
+
+            var result = await CardCmd.Exhaust(
+                choiceContext, card);
+
+            if (result is { success: true })
+                count++;
+        }
+
+        if (count > 0 && recipient.IsAlive)
+        {
+            await PowerCmd.Apply<ChargeUpPower>(
+                choiceContext,
+                recipient,
+                count,
+                recipient,
+                null);
         }
     }
 }

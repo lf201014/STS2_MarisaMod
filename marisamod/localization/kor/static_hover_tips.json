@@ -1,6 +1,6 @@
 {
   "MARISAMOD-STARLIT_POWER.tile": "별빛",
-  "MARISAMOD-STARLIT_POWER.description": "턴이 끝날 때 모든 적에게 피해를 입히고 [gold]방어도[/gold]를 얻습니다.",
+  "MARISAMOD-STARLIT_POWER.description": "At the end of your turn, gain [gold]Block[/gold] and deal damage to ALL enemies.",
   "MARISAMOD-STARLIT_ENCHANTMENT.tile": "별빛",
-  "MARISAMOD-STARLIT_ENCHANTMENT.description": "[gold]별빛[/gold]이 붙은 카드를 내면 자신에게 [gold]별빛[/gold]을 부여합니다."
+  "MARISAMOD-STARLIT_ENCHANTMENT.description": "When you play a card [gold]Enchanted[/gold] with [gold]Starlit[/gold], gain [gold]Starlit[/gold]."
 }

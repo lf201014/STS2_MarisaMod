@@ -1,8 +1,8 @@
 {
     "MARISAMOD-SPARK.description": "这张卡是一张火花牌。",
     "MARISAMOD-SPARK.title": "火花",
-    "MARISAMOD-AMPLIFY.description": "当费用足够时，这张牌会额外消耗费用来发动额外效果。",
+    "MARISAMOD-AMPLIFY.description": "当能量足够时，这张牌会额外花费费用来触发额外效果。",
     "MARISAMOD-AMPLIFY.title": "增幅",
-    "MARISAMOD-STEAL.description": "优先选择不带[blue]附魔[/blue]的卡牌。\n各个稀有度的优先级如下：优先偷取[blue]罕见[/blue]卡，其次是[gold]稀有[/gold]/普通/[green]事件[/green]卡，再其次是基础/[purple]任务[/purple]卡，最后是[gold]先古[/gold]或者带[blue]附魔[/blue]的卡。均不满足时会从[gold]抽牌堆[/gold]中所有的非衍生卡中随机选取一张。",
+    "MARISAMOD-STEAL.description": "从该玩家的[gold]抽牌堆[/gold]中随机移除一张来自其[gold]牌组[/gold]的牌，加入你的[gold]手牌[/gold]。[orange]任务[/orange]牌除外。\n优先级从高到低：\n①[blue]罕见[/blue]牌；\n②[gold]稀有[/gold]、普通或[green]事件[/green]牌；\n③基础牌；\n④[gold]先古[/gold]牌。\n带有[purple]注能[/purple]的牌视为[gold]先古[/gold]牌。",
     "MARISAMOD-STEAL.title": "偷取"
 }

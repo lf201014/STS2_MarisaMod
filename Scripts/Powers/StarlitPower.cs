@@ -30,7 +30,7 @@ public class StarlitPower : AbstractMarisaPower
 
     public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
-        if (side == Owner.Side)
+        if (side == Owner.Side && participants.Contains(Owner))
         {
             Flash();
             var removeAfterEvoke = !Owner.HasPower<SprinkleStarNHeartPower>();

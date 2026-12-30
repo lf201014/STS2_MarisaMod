@@ -1,3 +1,4 @@
+using marisamod.Scripts.Compatible;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -10,7 +11,7 @@ using static MegaCrit.Sts2.Core.HoverTips.HoverTipFactory;
 
 namespace marisamod.Scripts.Powers;
 
-public class PropBagPower : AbstractMarisaPower
+public class PropBagPower : AbstractMarisaPower,IMarisaAfterDeathCompatible
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
@@ -45,7 +46,8 @@ public class PropBagPower : AbstractMarisaPower
         ClearRelicList();
     }
 
-    public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature,CardModel? source, bool wasRemovalPrevented, float deathAnimLength)
+    //public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature,CardModel? source, bool wasRemovalPrevented, float deathAnimLength)
+    public async Task HandleDeath(Creature creature, bool wasRemovalPrevented)
     {
         if (wasRemovalPrevented || creature != Owner)
         {
@@ -59,4 +61,5 @@ public class PropBagPower : AbstractMarisaPower
         ClearRelicList();
     }
     protected override IEnumerable<IHoverTip> ExtraHoverTips => _relics.Select(c => (IHoverTip)new HoverTip(c.Title));
+    
 }
