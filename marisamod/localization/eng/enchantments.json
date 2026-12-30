@@ -1,5 +1,5 @@
 {
-  "STARLIT_ENCHANTMENT.description": "Gain [blue]1[/blue] [gold]Starlit[/gold]; gain double the amount for each {energyPrefix:energyIcons(1)} spent when this card is played.",
+  "STARLIT_ENCHANTMENT.description": "After you play this card, gain [blue]1[/blue] [gold]Starlit[/gold]. Double this amount for each {energyPrefix:energyIcons(1)} spent to play it.",
   "STARLIT_ENCHANTMENT.extraCardText": "Starlit.",
   "STARLIT_ENCHANTMENT.title": "Starlit"
 }

@@ -32,7 +32,7 @@ namespace marisamod.Scripts.Powers
 
         public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
         {
-            if (side != CombatSide.Player)
+            if (side != CombatSide.Player || !participants.Contains(Owner))
             {
                 return;
             }
@@ -55,7 +55,7 @@ namespace marisamod.Scripts.Powers
 
         public override async Task AfterCardExhausted(PlayerChoiceContext choiceContext, CardModel card, bool causedByEthereal)
         {
-            if (card is Burn)
+            if (card is Burn && card.Owner == Owner.Player)
             {
                 await PowerCmd.Apply<StrengthPower>(choiceContext, Owner, Amount, Owner, null);
             }

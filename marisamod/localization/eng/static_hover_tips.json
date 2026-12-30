@@ -1,6 +1,6 @@
 {
   "MARISAMOD-STARLIT_POWER.tile": "Starlit",
-  "MARISAMOD-STARLIT_POWER.description": "Gain [gold]Block[/gold] and deal damage to all enemies at end of turn.",
+  "MARISAMOD-STARLIT_POWER.description": "At the end of your turn, gain [gold]Block[/gold] and deal damage to ALL enemies.",
   "MARISAMOD-STARLIT_ENCHANTMENT.tile": "Starlit",
-  "MARISAMOD-STARLIT_ENCHANTMENT.description": "Cards with [gold]Starlit[/gold] apply [gold]Starlit[/gold] to you when played."
+  "MARISAMOD-STARLIT_ENCHANTMENT.description": "When you play a card [gold]Enchanted[/gold] with [gold]Starlit[/gold], gain [gold]Starlit[/gold]."
 }

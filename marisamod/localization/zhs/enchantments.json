@@ -1,5 +1,5 @@
 {
-  "STARLIT_ENCHANTMENT.description": "这张牌被打出时获得[blue]1[/blue]层数的[gold]星彩[/gold]；每消耗{energyPrefix:energyIcons(1)}翻倍获得层数。",
+  "STARLIT_ENCHANTMENT.description": "打出这张牌后，获得[blue]1[/blue]层[gold]星彩[/gold]。打出这张牌每花费了{energyPrefix:energyIcons(1)}，获得的层数就翻倍。",
   "STARLIT_ENCHANTMENT.extraCardText": "星彩。",
   "STARLIT_ENCHANTMENT.title": "星彩"
 }
