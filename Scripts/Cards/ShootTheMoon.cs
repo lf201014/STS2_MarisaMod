@@ -47,7 +47,11 @@ public class ShootTheMoon : AbstractAmplifiedCard
         if (Owner.RunState.CurrentRoom!.RoomType != MegaCrit.Sts2.Core.Rooms.RoomType.Boss && AmplifiedInPlay)
         {
             var pows = cardPlay.Target.Powers.Where(p => p.TypeForCurrentAmount == PowerType.Buff && p is not ReattachPower).ToList();
-
+            foreach (var pow in pows)
+            {
+                await PowerCmd.Remove(pow);
+            }
+            /*
             if (IsUpgraded)
             {
                 foreach (var pow in pows)
@@ -62,7 +66,7 @@ public class ShootTheMoon : AbstractAmplifiedCard
                     var pow = pows.TakeRandom(1, Owner.RunState.Rng.CombatCardSelection).FirstOrDefault();
                     await PowerCmd.Remove(pow);
                 }
-            }
+            }*/
         }
     }
 }

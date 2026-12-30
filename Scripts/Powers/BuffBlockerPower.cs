@@ -14,7 +14,7 @@ public class BuffBlockerPower : AbstractMarisaPower
 
     public override decimal ModifyPowerAmountGivenMultiplicative(PowerModel power, Creature giver, decimal amount, Creature? target, CardModel? cardSource)
     {
-        if (power.GetTypeForAmount(amount) == PowerType.Buff && target == Owner && power is not PropBagPower)
+        if (power.GetTypeForAmount(amount) == PowerType.Buff && target == Owner && power is not PropBagPower && power is not SwipedCardPower)
         {
             return 0;
         }

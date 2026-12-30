@@ -1,3 +1,4 @@
+using marisamod.Scripts.Compatible;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -15,7 +16,7 @@ using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace marisamod.Scripts.Powers;
-public class SwipedCardPower : AbstractMarisaPower
+public class SwipedCardPower : AbstractMarisaPower,IMarisaAfterDeathCompatible
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.None;
@@ -24,7 +25,24 @@ public class SwipedCardPower : AbstractMarisaPower
     {
         _stolenCards = [];
     }
-    public override Task AfterCombatEnd(CombatRoom room)
+    public override Task AfterCombatEnd(CombatRoom room) => QueueCardRewards(room);
+
+    public Task HandleDeath(Creature creature, bool wasRemovalPrevented)
+    {
+        if (wasRemovalPrevented || creature != Owner || _stolenCards.Count == 0)
+            return Task.CompletedTask;
+
+        try
+        {
+            return QueueCardRewards((CombatRoom)CombatState.RunState.CurrentRoom!);
+        }
+        catch (Exception exception)
+        {
+            return Task.FromException(exception);
+        }
+    }
+
+    private Task QueueCardRewards(CombatRoom room)
     {
         var player = Owner.Player;
         if (player == null || _stolenCards.Count == 0) return Task.CompletedTask;
@@ -34,37 +52,12 @@ public class SwipedCardPower : AbstractMarisaPower
         {
             if (card.DeckVersion == null) continue;
             runState.AddCard(card.DeckVersion, player);
-            SpecialCardReward specialCardReward = new SpecialCardReward(card.DeckVersion, player);
+            var specialCardReward = new SpecialCardReward(card.DeckVersion, player);
             specialCardReward.SetCustomDescriptionEncounterSource(ModelDb.Encounter<ThievingHopperWeak>().Id);
-            ((CombatRoom)runState.CurrentRoom!).AddExtraReward(player, specialCardReward);
+            room.AddExtraReward(player, specialCardReward);
         }
         _stolenCards.Clear();
         return Task.CompletedTask;
-    }
-
-    public override Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, bool wasRemovalPrevented, float deathAnimLength)
-    {
-        try
-        {
-            var player = Owner.Player;
-            if (player == null || _stolenCards == null || _stolenCards.Count == 0) return Task.CompletedTask;
-
-            IRunState runState = CombatState.RunState;
-            foreach (var card in _stolenCards)
-            {
-                if (card.DeckVersion == null) continue;
-                runState.AddCard(card.DeckVersion, player);
-                SpecialCardReward specialCardReward = new SpecialCardReward(card.DeckVersion, player);
-                specialCardReward.SetCustomDescriptionEncounterSource(ModelDb.Encounter<ThievingHopperWeak>().Id);
-                ((CombatRoom)runState.CurrentRoom!).AddExtraReward(player, specialCardReward);
-            }
-            _stolenCards.Clear();
-            return Task.CompletedTask;
-        }
-        catch (Exception exception)
-        {
-            return Task.FromException(exception);
-        }
     }
 
     public async Task Steal(CardModel card) 

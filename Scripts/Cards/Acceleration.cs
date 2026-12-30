@@ -1,3 +1,4 @@
+using BaseLib.Abstracts;
 using BaseLib.Utils;
 using Godot;
 using marisamod.Scripts.PatchesNModels;
@@ -13,7 +14,7 @@ using MegaCrit.Sts2.Core.Models.Cards;
 namespace marisamod.Scripts.Cards;
 
 [Pool(typeof(EventCardPool))]
-public class Acceleration : AbstractAmplifiedCard //AbstractMarisaCard
+public class Acceleration : AbstractAmplifiedCard, ITrashHeapCard //AbstractMarisaCard
 {
     public Acceleration() : base(0, 1, CardType.Skill, CardRarity.Event, TargetType.Self)
     {
@@ -47,4 +48,9 @@ public class Acceleration : AbstractAmplifiedCard //AbstractMarisaCard
         //DynamicVars.Cards.UpgradeValueBy(1);
         DynamicVars["DrawAmp"].UpgradeValueBy(1);
     }
+    public override CardPoolModel VisualCardPool
+        => ModelDb.CardPool<MarisaCardPool>();
+
+    public override Texture2D CustomFrame
+        => ModelDb.CardPool<MarisaCardPool>().CustomFrame(this);
 }

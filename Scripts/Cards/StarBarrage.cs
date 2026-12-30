@@ -1,14 +1,21 @@
-﻿using MegaCrit.Sts2.Core.Commands;
+﻿using BaseLib.Abstracts;
+using BaseLib.Utils;
+using Godot;
+using marisamod.Scripts.PatchesNModels;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace marisamod.Scripts.Cards;
 
-public class StarBarrage : AbstractMarisaCard
+[Pool(typeof(EventCardPool))]
+public class StarBarrage : AbstractMarisaCard, ITrashHeapCard
 {
-    public StarBarrage() : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+    public StarBarrage() : base(1, CardType.Attack, CardRarity.Event, TargetType.AnyEnemy)
     {
     }
 
@@ -32,4 +39,9 @@ public class StarBarrage : AbstractMarisaCard
 
         DynamicVars.Repeat.UpgradeValueBy(1);
     }
+    public override CardPoolModel VisualCardPool
+        => ModelDb.CardPool<MarisaCardPool>();
+
+    public override Texture2D CustomFrame
+        => ModelDb.CardPool<MarisaCardPool>().CustomFrame(this);
 }
