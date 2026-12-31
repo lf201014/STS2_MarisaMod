@@ -29,22 +29,15 @@ public class CardSwiper : AbstractMarisaCard
     {
     }
     public override bool CanBeGeneratedInCombat => false;
+    // Match ThievingHopper: only Imbued moves a card to the last priority group.
     private static readonly Func<CardModel, bool>[] StealPriorities =
     [
-	    c => c.Enchantment is not Imbued && c.Rarity == CardRarity.Uncommon,//无附魔罕见卡
-	    delegate(CardModel c) //无附魔稀有普通事件卡
-	    {
-		    if (c.Enchantment is Imbued) return false;
-		    return c.Rarity is CardRarity.Common or CardRarity.Rare or CardRarity.Event;
-	    },
-	    delegate(CardModel c)//无附魔基础或任务卡
-	    {
-		    if (c.Enchantment is Imbued) return false;
-		    return c.Rarity is CardRarity.Basic or CardRarity.Quest;
-	    },
-	    c => c.Rarity == CardRarity.Ancient || c.Enchantment is Imbued//远古卡或附魔卡
+        c => c.Enchantment is not Imbued && c.Rarity == CardRarity.Uncommon,
+        c => c.Enchantment is not Imbued && c.Rarity is (CardRarity.Common or CardRarity.Rare or CardRarity.Event),
+        c => c.Enchantment is not Imbued && c.Rarity == CardRarity.Basic,
+        c => c.Rarity == CardRarity.Ancient || c.Enchantment is Imbued
     ];
-    
+
     public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
     public override IEnumerable<CardKeyword> CanonicalKeywords => base.CanonicalKeywords.Concat([
         //CardKeyword.Exhaust,
@@ -85,24 +78,21 @@ public class CardSwiper : AbstractMarisaCard
 
     private CardModel? GetCard(Player target)
     {
-        // List<CardModel> list = (from c in CardPile.GetCards(target, PileType.Draw, PileType.Discard)
-        //     where c.DeckVersion != null
-        //     select c).ToList();
-        var list = CardPile.GetCards(target, PileType.Draw).ToList();
-        if (list.Count == 0) return null;
-        IEnumerable<CardModel> cards = list;
-        var stealPriorities = StealPriorities;
-        foreach (var predicate in stealPriorities)
+        // Unlike ThievingHopper, only search the draw pile. Filter before the fallback too.
+        var candidates = CardPile.GetCards(target, PileType.Draw)
+            .Where(c => c.DeckVersion != null && c.Rarity != CardRarity.Quest)
+            .ToList();
+        if (candidates.Count == 0) return null;
+
+        foreach (var predicate in StealPriorities)
         {
-	        var subset = list.Where(predicate).ToList();
-	        if (subset.Count == 0) continue;
-	        cards = subset;
-	        break;
+            var group = candidates.Where(predicate).ToList();
+            if (group.Count > 0)
+                return Owner.RunState.Rng.CombatCardSelection.NextItem(group);
         }
-        //return list.TakeRandom(1, Owner.RunState.Rng.CombatCardSelection).FirstOrDefault();
-        return Owner.RunState.Rng.CombatCardSelection.NextItem(cards);
+        return Owner.RunState.Rng.CombatCardSelection.NextItem(candidates);
     }
-	
+
     private CardModel GetCardClone(CardModel card)
     {
         CardModel copy = CombatState!.CreateCard(ModelDb.GetById<CardModel>(card.Id),Owner);

@@ -15,7 +15,7 @@ public class EscapeVelocityPower : AbstractMarisaPower
 
     public override async Task BeforeSideTurnEndEarly(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
-        if (side != Owner.Side)
+        if (side != Owner.Side || !participants.Contains(Owner))
             return;
         var draw = Mathf.Min(Owner.Player!.PlayerCombatState!.Hand.Cards.Count, Amount);
 

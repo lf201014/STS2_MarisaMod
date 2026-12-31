@@ -19,7 +19,7 @@ public class ExperimentalFamiliar : AbstractMarisaRelic
 
     public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
     {
-        if (side == CombatSide.Player)
+        if (side == CombatSide.Player && participants.Contains(Owner.Creature))
         {
             Flash();
             var card = combatState.CreateCard<Spark>(Owner);

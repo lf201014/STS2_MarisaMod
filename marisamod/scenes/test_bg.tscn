@@ -70,15 +70,15 @@ texture = ExtResource("1_c8lhi")
 
 [node name="ash1" type="CPUParticles2D" parent="."]
 material = ExtResource("3_02jiw")
-position = Vector2(1832, -17)
+position = Vector2(1104, 0)
 amount = 40
 texture = SubResource("CanvasTexture_awaxs")
 lifetime = 15.0
 preprocess = 15.0
 local_coords = true
 emission_shape = 3
-emission_rect_extents = Vector2(2000, 1)
-gravity = Vector2(27, 27)
+emission_rect_extents = Vector2(1000, 50)
+gravity = Vector2(27, 36)
 orbit_velocity_max = 0.03
 scale_amount_min = 8.0
 scale_amount_max = 12.0
@@ -86,15 +86,15 @@ scale_amount_curve = SubResource("Curve_6bab5")
 
 [node name="ash2" type="CPUParticles2D" parent="."]
 material = ExtResource("4_02jiw")
-position = Vector2(1832, -17)
+position = Vector2(1104, 0)
 amount = 40
 texture = SubResource("CanvasTexture_02jiw")
 lifetime = 15.0
 preprocess = 15.0
 local_coords = true
 emission_shape = 3
-emission_rect_extents = Vector2(2000, 1)
-gravity = Vector2(27, 27)
+emission_rect_extents = Vector2(1000, 50)
+gravity = Vector2(27, 36)
 orbit_velocity_max = 0.03
 scale_amount_min = 10.0
 scale_amount_max = 10.0

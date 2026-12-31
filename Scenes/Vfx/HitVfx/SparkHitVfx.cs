@@ -27,6 +27,11 @@ public partial class SparkHitVfx : Node2D
             this.QueueFreeSafely();
         }
     }
+    public override void _Ready()
+    {
+        GetNode<GpuParticles2D>("big").Restart();
+        GetNode<GpuParticles2D>("fade").Restart();
+    }
     public void SetColor(Vector4 color)
     {
         Big.SetShaderParameter("spark_color", color);

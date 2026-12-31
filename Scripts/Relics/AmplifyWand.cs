@@ -1,8 +1,10 @@
 using marisamod.Scripts.Cards;
+using marisamod.Scripts.PatchesNModels;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 
@@ -18,7 +20,11 @@ namespace marisamod.Scripts.Relics
         [
             new BlockVar(4, ValueProp.Unpowered)
         ];
-
+        protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [
+            HoverTipFactory.FromKeyword(MarisaCardKeyWords.Amplify),
+            HoverTipFactory.Static(StaticHoverTip.Block)
+        ];
         //public override async Task BeforeCardPlayed(CardPlay cardPlay)
         public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
         {

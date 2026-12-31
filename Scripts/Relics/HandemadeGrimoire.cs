@@ -2,7 +2,7 @@ using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
-using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace marisamod.Scripts.Relics
@@ -17,41 +17,27 @@ namespace marisamod.Scripts.Relics
             new DynamicVar("Div",15)
         ];
 
-        private bool _isActivated;
+        private int Bonus => Owner.Deck.Cards.Count / DynamicVars["Div"].IntValue;
 
-        public override Task BeforeCombatStart()
+        public override decimal ModifyHandDraw(Player player, decimal count)
         {
-            _isActivated = false;
-            return Task.CompletedTask;
+            if (player != Owner || Owner.PlayerCombatState!.TurnNumber > 1)
+                return count;
+
+            return count + Bonus * DynamicVars.Cards.BaseValue;
         }
 
-
-        public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+        public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
         {
-            if (player == Owner && !_isActivated)
+            if (!participants.Contains(Owner.Creature) || Owner.PlayerCombatState!.TurnNumber > 1)
+                return;
+
+            var bonus = Bonus;
+            if (bonus > 0)
             {
-                var cnt = Owner.Deck.Cards.Count / DynamicVars["Div"].IntValue;
-                if (cnt > 0)
-                {
-                    await PlayerCmd.GainEnergy(cnt, Owner);
-                    await CardPileCmd.Draw(choiceContext, cnt, Owner);
-                }
-                _isActivated = true;
+                Flash();
+                await PlayerCmd.GainEnergy(bonus * DynamicVars.Energy.BaseValue, Owner);
             }
         }
-
-        // public override async Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, CombatState combatState)
-        // {
-        //     if (side == Owner.Creature.Side && !_isActivated)
-        //     {
-        //         var cnt = Owner.Deck.Cards.Count / DynamicVars["Div"].IntValue;
-        //         if (cnt > 0)
-        //         {
-        //             await PlayerCmd.GainEnergy(cnt, Owner);
-        //             await CardPileCmd.Draw(choiceContext, cnt, Owner);
-        //         }
-        //         _isActivated = true;
-        //     }
-        // }
     }
 }
